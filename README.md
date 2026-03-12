@@ -1,13 +1,6 @@
 # JetBrains Migration
 
-React Router 7 Framework Mode migration of the stripped-down `kotlinlang.org` homepage from the internship assignment repository.
-
-## Stack
-
-- React Router 7 in Framework Mode
-- Server-side rendering enabled
-- Legacy homepage React/SCSS copied with minimal SSR-safe adjustments
-- Legacy JetBrains / ResCUI package versions preserved where reused
+Test Assignment: Migration to React Router 7 Framework Mode
 
 ## Install
 
@@ -21,8 +14,6 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-The app runs at `http://localhost:5173`.
-
 ## Build
 
 ```bash
@@ -35,8 +26,6 @@ npm run build
 npm run start
 ```
 
-## Notes
+# Note
 
-- The project intentionally contains only the homepage.
-- Navigation links remain non-functional, matching the original assignment scope.
-- Interactive elements such as the code sample tabs and testimonial sorting are preserved after hydration.
+The solution could be optimised further, the changes made are those that seem in the scope of this task exercise.
