@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Button from '@rescui/button';
 import {useTextStyles} from '@rescui/typography';
 import {TabList, Tab, TabSeparator} from '@rescui/tab-list';
@@ -18,7 +18,15 @@ const initialIndex = 0;
 export function ProgrammingLanguage() {
     const textCn = useTextStyles();
     const [activeIndex, setActiveIndex] = useState(initialIndex);
-    const highlighted = hljs.highlight('kotlin', tabs[activeIndex].code, true).value;
+    const [highlighted, setHighlighted] = useState(tabs[initialIndex].code);
+
+    useEffect(() => {
+        const el = document.createElement('code');
+        el.className = 'language-kotlin';
+        el.textContent = tabs[activeIndex].code;
+        hljs.highlightBlock(el);
+        setHighlighted(el.innerHTML);
+    }, [activeIndex]);
 
     return (
         <div className="kto-grid kto-grid-gap-32 kto-offset-top-96 kto-offset-top-md-48">

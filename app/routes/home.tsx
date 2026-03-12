@@ -10,6 +10,7 @@ export function meta({}: Route.MetaArgs) {
     },
     { property: "og:title", content: "Kotlin Programming Language" },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://kotlinlang.org/" },
     {
       property: "og:image",
       content: "https://kotlinlang.org/assets/images/open-graph/general.png",
