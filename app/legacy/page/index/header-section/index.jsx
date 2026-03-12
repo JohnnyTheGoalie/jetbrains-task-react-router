@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import Button from '@rescui/button';
 import {useTextStyles} from '@rescui/typography';
 import {cardCn} from '@rescui/card/lib/index.js';
@@ -12,6 +12,13 @@ import './index.scss';
 
 export function HeaderSection() {
     const textCn = useTextStyles();
+    const [visibleCards, setVisibleCards] = useState(cardsData);
+
+    useEffect(() => {
+        if (window.innerWidth < 768) {
+            setVisibleCards(cardsData.slice(0, 2));
+        }
+    }, []);
 
     return <div>
         <Section className="header-section">
@@ -27,8 +34,8 @@ export function HeaderSection() {
                         </Button>
                     </div>
 
-                <div className="header-section__contributors">
-                        <img src="/assets/jetbrains-logo.svg" alt=""></img>
+                    <div className="header-section__contributors">
+                        <img src="../../../../../assets/jetbrains-logo.svg" alt=""></img>
                         <p className={textCn('rs-text-2')}>
                             Developed by <a className={textCn('rs-link')}
                                             href="https://www.jetbrains.com/">JetBrains</a> & Open-source <a
@@ -39,7 +46,7 @@ export function HeaderSection() {
                 </div>
 
                 <div className="header-section__cards kto-grid kto-grid-gap-16 kto-offset-top-48">
-                    {cardsData.map(card => (
+                    {visibleCards.map(card => (
                         <a key={card.id} href={card.link} className={cn(cardCn({
                             theme: 'dark',
                             mode: 'classic',

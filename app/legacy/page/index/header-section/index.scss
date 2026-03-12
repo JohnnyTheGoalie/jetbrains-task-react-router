@@ -2,14 +2,6 @@
   background-color: transparent;
   padding-top: 96px;
 
-  &__cards {
-    @media screen and (max-width: 767px) {
-      > :nth-child(n + 3) {
-        display: none;
-      }
-    }
-  }
-
   &__actions {
     margin-top: 32px;
     display: flex;
